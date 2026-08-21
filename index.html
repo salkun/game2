@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escape Room — Detektif Sandi Terselubung</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="grid"></div>
+<div class="scanline"></div>
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">🕵️</div>
+
+            <div>
+                <div>DETektif Sandi</div>
+                <small style="color:#64748b;">
+                    SECRET OPERATION
+                </small>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            MISSION ONLINE
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- ================================
+         HOME
+    ================================= -->
+
+    <section id="home" class="screen active">
+
+        <div class="hero">
+
+            <div>
+
+                <div class="classified">
+                    CLASSIFIED — LEVEL 3
+                </div>
+
+                <h1>
+                    DETEKTIF<br>
+                    <span>SANDI</span><br>
+                    TERSELUBUNG
+                </h1>
+
+                <p>
+                    Sebuah misi rahasia telah dimulai.
+                    Pecahkan makna tersembunyi, susun persamaan,
+                    dan buka brankas sebelum waktu habis.
+                </p>
+
+                <div class="hero-card">
+
+                    <div>
+                        <small style="color:#64748b;">
+                            AGEN TERPILIH
+                        </small>
+
+                        <h3>
+                            OPERATION DST-081
+                        </h3>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="agentName"
+                        placeholder="Masukkan nama agen..."
+                        class="code-input"
+                        style="font-size:16px;letter-spacing:0;"
+                    >
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="startMission()"
+                    >
+                        🚨 MULAI MISI
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         PHASE 1
+    ================================= -->
+
+    <section id="phase1" class="screen">
+
+        <div class="mission-top">
+
+            <div>
+                <div class="phase-label">
+                    PHASE 01 — LITERACY
+                </div>
+
+                <h2>
+                    🔎 Bongkar Makna Tersembunyi
+                </h2>
+            </div>
+
+            <div class="timer" id="timer">
+                15:00
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <p class="panel-intro">
+                Agen, surat berikut berisi beberapa kata atau frasa
+                yang memiliki makna kias. Temukan minimal
+                <strong>5 kata/frasa konotatif</strong>.
+            </p>
+
+            <div class="letter">
+
+                <h3>
+                    📜 SURAT MISI RAHASIA
+                </h3>
+
+                <p>
+                    Agen, markas menerima kabar bahwa seorang penyusup
+                    telah memasuki wilayah kita. Ia bergerak
+                    <strong>diam-diam seperti bayangan</strong>
+                    dan meninggalkan sebuah koper hitam di ruang arsip.
+                    Jangan biarkan informasi ini
+                    <strong>bocor</strong> kepada siapa pun.
+                    Saat kalian membuka koper tersebut, jangan
+                    <strong>menelan mentah-mentah</strong>
+                    setiap pesan yang ditemukan karena sebagian pesan
+                    sengaja dibuat untuk mengecoh kalian.
+                </p>
+
+                <p>
+                    Di dalam ruang arsip terdapat sebuah peta tua.
+                    Di bagian belakangnya tertulis bahwa seorang penjaga
+                    harus <strong>angkat tangan</strong> ketika menemukan
+                    simbol berbentuk mata. Namun, pesan berikutnya
+                    mengatakan bahwa situasi sedang
+                    <strong>memanas</strong> dan seluruh agen harus
+                    segera meninggalkan ruangan. Salah seorang agen
+                    bahkan berkata bahwa ia
+                    <strong>naik darah</strong> ketika mengetahui bahwa
+                    kode brankas telah dicuri.
+                </p>
+
+                <p>
+                    Kalian harus tetap tenang dan menggunakan akal sehat.
+                    Jangan sampai <strong>besar kepala</strong> hanya karena
+                    berhasil menemukan satu petunjuk. Ingat, seorang
+                    detektif sejati harus mampu melihat sesuatu yang
+                    tersembunyi di balik kata-kata. Jika kalian berhasil
+                    memahami pesan ini, carilah petunjuk berikutnya.
+                    Nasib seluruh operasi berada di tangan kalian.
+                </p>
+
+                <strong>
+                    — Kepala Operasi Detektif Sandi
+                </strong>
+
+            </div>
+
+            <h3>
+                🔐 Masukkan 5 Kata/Frasa Kias
+            </h3>
+
+            <div class="answer-grid">
+
+                <div class="answer-box">
+                    <label>JAWABAN 01</label>
+                    <input id="l1" type="text">
+                </div>
+
+                <div class="answer-box">
+                    <label>JAWABAN 02</label>
+                    <input id="l2" type="text">
+                </div>
+
+                <div class="answer-box">
+                    <label>JAWABAN 03</label>
+                    <input id="l3" type="text">
+                </div>
+
+                <div class="answer-box">
+                    <label>JAWABAN 04</label>
+                    <input id="l4" type="text">
+                </div>
+
+                <div class="answer-box">
+                    <label>JAWABAN 05</label>
+                    <input id="l5" type="text">
+                </div>
+
+            </div>
+
+            <div class="mission-actions">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="checkLiteracy()"
+                >
+                    🔎 PERIKSA SANDI
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="showHint(1)"
+                >
+                    💡 HINT
+                </button>
+
+            </div>
+
+            <div id="hint1" class="hint">
+                💡 Petunjuk:
+                Cari ungkapan yang jika dimaknai secara harfiah
+                terdengar aneh atau tidak sesuai dengan konteks.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         PHASE 2
+    ================================= -->
+
+    <section id="phase2" class="screen">
+
+        <div class="mission-top">
+
+            <div>
+                <div class="phase-label">
+                    PHASE 02 — NUMERACY
+                </div>
+
+                <h2>
+                    🧮 Kode Brankas
+                </h2>
+            </div>
+
+            <div class="timer" id="timer2">
+                10:00
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <p class="panel-intro">
+                Brankas markas hanya dapat dibuka dengan kode
+                tiga digit. Gunakan penalaran matematis.
+            </p>
+
+            <div class="case-file">
+
+                <h3>
+                    📁 FILE KASUS: JALUR PELARIAN
+                </h3>
+
+                <p>
+                    Agen harus menempuh sebuah jalur rahasia.
+                    Jalur tersebut terdiri atas
+                    <strong>dua bagian perjalanan yang sama panjang</strong>,
+                    kemudian terdapat tambahan
+                    <strong>50 meter</strong>
+                    menuju pintu keluar.
+                </p>
+
+                <br>
+
+                <p>
+                    Seluruh perjalanan dari titik awal sampai pintu
+                    keluar memiliki panjang
+                    <strong>300 meter</strong>.
+                </p>
+
+                <br>
+
+                <p>
+                    Tentukan panjang satu bagian perjalanan tersebut.
+                    Hasil akhirnya adalah kode brankas.
+                </p>
+
+            </div>
+
+            <div class="equation-area">
+
+                <label>
+                    1. Misalkan panjang satu bagian adalah x.
+                </label>
+
+                <input
+                    id="equation"
+                    type="text"
+                    placeholder="Contoh: 2x + 50 = 300"
+                >
+
+                <br><br>
+
+                <label>
+                    2. Masukkan hasil nilai x.
+                </label>
+
+                <input
+                    id="mathAnswer"
+                    type="number"
+                    placeholder="Nilai x"
+                >
+
+            </div>
+
+            <div class="mission-actions">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="checkMath()"
+                >
+                    🔓 VERIFIKASI PERHITUNGAN
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="showHint(2)"
+                >
+                    💡 HINT
+                </button>
+
+            </div>
+
+            <div id="hint2" class="hint">
+                💡 Petunjuk:
+                Dua bagian perjalanan sama panjang berarti
+                <strong>2x</strong>.
+                Tambahkan 50 meter dan totalnya 300 meter.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         VAULT
+    ================================= -->
+
+    <section id="vault" class="screen">
+
+        <div class="panel vault">
+
+            <div class="vault-icon">
+                🔐
+            </div>
+
+            <h1>
+                BRANKAS TERKUNCI
+            </h1>
+
+            <p class="panel-intro">
+                Masukkan kode tiga digit yang kalian temukan
+                dari persamaan.
+            </p>
+
+            <input
+                id="vaultCode"
+                class="code-input"
+                type="text"
+                maxlength="3"
+                inputmode="numeric"
+                placeholder="000"
+            >
+
+            <button
+                class="btn btn-primary"
+                onclick="openVault()"
+            >
+                🔓 BUKA BRANKAS
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         PHASE 3
+    ================================= -->
+
+    <section id="phase3" class="screen">
+
+        <div class="mission-top">
+
+            <div>
+                <div class="phase-label">
+                    PHASE 03 — EXIT TICKET
+                </div>
+
+                <h2>
+                    📝 Laporan Misi Balasan
+                </h2>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <p class="panel-intro">
+                Misi hampir selesai. Sekarang buktikan bahwa kalian
+                dapat menggunakan bahasa kias untuk membuat pesan
+                sendiri.
+            </p>
+
+            <div class="case-file">
+
+                <h3>
+                    🎯 INSTRUKSI
+                </h3>
+
+                <p>
+                    Tulislah satu paragraf pendek berisi
+                    <strong>laporan keberhasilan misi atau pesan moral</strong>.
+                </p>
+
+                <br>
+
+                <p>
+                    Gunakan minimal
+                    <strong>3 kata/frasa bermakna kias</strong>
+                    buatan kalian sendiri.
+                </p>
+
+                <br>
+
+                <p>
+                    Panjang paragraf: <strong>4–6 kalimat</strong>.
+                </p>
+
+            </div>
+
+            <textarea
+                id="report"
+                placeholder="Tulis laporan rahasia kalian di sini..."
+                oninput="updateCounter()"
+            ></textarea>
+
+            <div class="counter">
+                <span id="wordCount">0</span> kata
+            </div>
+
+            <div class="mission-actions">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="finishMission()"
+                >
+                    🏆 KIRIM LAPORAN
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         SUCCESS
+    ================================= -->
+
+    <section id="success" class="screen">
+
+        <div class="panel success">
+
+            <div class="success-icon">
+                🏆
+            </div>
+
+            <div class="classified">
+                MISSION ACCOMPLISHED
+            </div>
+
+            <h1>
+                MISI BERHASIL!
+            </h1>
+
+            <p class="panel-intro">
+                Selamat, Agen
+                <strong id="finalName"></strong>.
+                Kalian berhasil membongkar seluruh sandi.
+            </p>
+
+            <div class="rank" id="rank">
+                MASTER DETECTIVE
+            </div>
+
+            <div class="score">
+                <span id="finalScore">100</span>
+                <small>/100</small>
+            </div>
+
+            <br>
+
+            <p style="color:#94a3b8;">
+                Kode Brankas:
+            </p>
+
+            <h2 style="color:#f59e0b;font-size:40px;">
+                125
+            </h2>
+
+            <br>
+
+            <button
+                class="btn btn-primary"
+                onclick="location.reload()"
+            >
+                🔄 MISI BARU
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
